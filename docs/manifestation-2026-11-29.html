@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manifestation Research &middot; 顯化研究文獻周報 &middot; 2026年11月29日</title>
+<meta name="description" content="2026年11月29日 顯化研究文獻周報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .ext-link { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 16px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .ext-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .ext-link .ext-icon { font-size: 28px; }
+  .ext-link .ext-label { font-size: 13px; font-weight: 600; color: var(--text); text-align: center; line-height: 1.4; }
+  .ext-link .ext-sub { font-size: 11px; color: var(--muted); }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .links-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">✨</div>
+    <div class="header-text">
+      <h1>Manifestation Research &middot; 顯化研究文獻周報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年11月29日（週日）</span>
+        <span class="badge badge-count">📊 60 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron 3 Super</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 本週文獻趨勢</h2>
+    <p class="summary-text">本週文獻分析顯示，與「顯化」相關的心理與神經科學研究集中於三個核心領域：期望與安慰劑效應（Expectancy &amp; Placebo）、心智意象與目標追求（Imagery &amp; Goal Pursuit）、以及正向幻想與心智對比（Positive Fantasies &amp; Mental Contrasting）。研究發現，治療期望與信念顯著影響藥物反應與疼痛感知（安慰劑/安慰劑無效效應）；而「最佳可能自我」訓練、情境意圖與未來導向思考等干預，能增強情節未來思考、執行控制與行為依從性。大部分文獻屬於生物醫學影像與技術開發，與顯化心理學的直接關聯較弱。整體趨勢顯示，主觀信念、心智意象與目標設定在健康行為與臨床結果中扮演重要中介角色，為顯化研究提供實證基礎。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>本週精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>基於最佳可能自我之未來具體性訓練對高精神分裂特質個體情節未來思考的提升：隨機對照試驗</h3>
+          <p class="journal-source">Early intervention in psychiatry &middot; Best Possible Self Based Future Specificity Training Enhances Episodic Future Thinking in Individuals With High Schizotypal Traits: A Randomized Controlled Trial</p>
+          <p>本研究採隨機對照試驗設計，對高精神分裂特質個體實施「最佳可能自我」（Best Possible Self）基礎的未來具體性訓練，評估其對情節未來思考（episodic future thinking）的影響。結果顯示，介入組在未來事件的具體性與細節豐富度顯著優於對照組，支持心智意象與自我顯化訓練可改善未來導向認知功能，對早期精神病預防與心理復原具有實務意義。</p>
+          <div class="pico-grid"><div class="pico-item"><span class="pico-label">P</span><span class="pico-text">具有高精神分裂特質的個體</span></div>
+<div class="pico-item"><span class="pico-label">I</span><span class="pico-text">基於最佳可能自我的未來具體性訓練</span></div>
+<div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未接受該訓練的對照組</span></div>
+<div class="pico-item"><span class="pico-label">O</span><span class="pico-text">情節未來思考的具體性與細節顯著提升</span></div></div>
+          <div class="card-footer">
+            <span class="tag">最佳可能自我</span><span class="tag">情節未來思考</span><span class="tag">精神分裂特質</span><span class="tag">隨機對照試驗</span><span class="tag">心智意象</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43094084/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>強化藥物資訊單張對治療期望、副作用與藥物反應的影響</h3>
+          <p class="journal-source">British journal of health psychology &middot; The effect of an enhanced medication information sheet on treatment expectations, side effects and drug responsiveness</p>
+          <p>本研究探討強化版藥物資訊單張如何影響患者的治療期望、副作用體驗與實際藥物反應。結果顯示，資訊單張的呈現方式能顯著塑造患者的治療期望，進而影響副作用的主觀感知與藥物療效，證實期望效應在藥物治療中的關鍵角色，為臨床溝通與安慰劑效應研究提供實證依據。</p>
+          <div class="pico-grid"><div class="pico-item"><span class="pico-label">P</span><span class="pico-text">接受藥物治療的患者</span></div>
+<div class="pico-item"><span class="pico-label">I</span><span class="pico-text">強化藥物資訊單張介入</span></div>
+<div class="pico-item"><span class="pico-label">C</span><span class="pico-text">標準藥物資訊單張</span></div>
+<div class="pico-item"><span class="pico-label">O</span><span class="pico-text">治療期望、副作用感知與藥物反應</span></div></div>
+          <div class="card-footer">
+            <span class="tag">期望效應</span><span class="tag">安慰劑</span><span class="tag">藥物依從性</span><span class="tag">健康心理學</span><span class="tag">資訊介入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43087144/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🎯</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>結果導向與過程導向的未來思考：隨機實驗結果</h3>
+          <p class="journal-source">Australian journal of psychology &middot; Outcome versus process focused future thinking: results from a randomised experiment</p>
+          <p>本隨機實驗比較「結果導向」與「過程導向」的未來思考方式對行為與心理結果的影響。發現過程導向的未來思考（關注達成目標的步驟）比單純的結果幻想更能促進具體行動計畫與目標達成，支持心智對比與實施意圖理論，揭示顯化實踐中「具體路徑想象」比「結果幻想」更具功能性。</p>
+          <div class="pico-grid"><div class="pico-item"><span class="pico-label">P</span><span class="pico-text">實驗參與者</span></div>
+<div class="pico-item"><span class="pico-label">I</span><span class="pico-text">結果導向 vs 過程導向的未來思考介入</span></div>
+<div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同未來思考焦點的對照條件</span></div>
+<div class="pico-item"><span class="pico-label">O</span><span class="pico-text">行動意圖、目標達成與心理結果</span></div></div>
+          <div class="card-footer">
+            <span class="tag">未來思考</span><span class="tag">過程導向</span><span class="tag">結果導向</span><span class="tag">目標設定</span><span class="tag">隨機實驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43061565/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🏏</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>實施意圖介入對棒球選手競賽場景執行控制的提升</h3>
+          <p class="journal-source">PeerJ &middot; Implementation intention intervention for enhancing executive control in baseball players&#039; competitive scenes</p>
+          <p>本研究針對棒球選手實施「實施意圖」（implementation intention）介入，考察其在競賽情境下的執行控制表現。結果顯示，制定「如果-那麼」行動計畫能顯著提升選手在壓力情境下的注意力控制與反應抑制能力，證實具體行動計畫與目標設定在運動表現與自我調節中的實用價值。</p>
+          <div class="pico-grid"><div class="pico-item"><span class="pico-label">P</span><span class="pico-text">棒球選手</span></div>
+<div class="pico-item"><span class="pico-label">I</span><span class="pico-text">實施意圖介入</span></div>
+<div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未接受介入的對照組</span></div>
+<div class="pico-item"><span class="pico-label">O</span><span class="pico-text">競賽場景下的執行控制表現</span></div></div>
+          <div class="card-footer">
+            <span class="tag">實施意圖</span><span class="tag">執行控制</span><span class="tag">運動表現</span><span class="tag">目標設定</span><span class="tag">自我調節</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43066035/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">⚖️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>針對腸躁症不同安慰劑設計之針灸比較效果：網絡多重 meta 分析</h3>
+          <p class="journal-source">Complementary therapies in medicine &middot; Comparative effects of acupuncture across sham acupuncture designs in irritable bowel syndrome: a network meta-analysis</p>
+          <p>本網絡多重 meta 分析比較不同安慰劑針灸設計在腸躁症治療中的效果，探討安慰劑反應與期望如何影響臨床結果。發現不同安慰劑設計（如非穴位針灸、退縮針等）對安慰劑效應大小有顯著影響，提示期望與儀式性成分在身心治療中的重要性，為安慰劑研究與整合醫療提供方法論參考。</p>
+          <div class="pico-grid"><div class="pico-item"><span class="pico-label">P</span><span class="pico-text">腸躁症患者</span></div>
+<div class="pico-item"><span class="pico-label">I</span><span class="pico-text">不同安慰劑設計的針灸</span></div>
+<div class="pico-item"><span class="pico-label">C</span><span class="pico-text">各種安慰劑對照設計</span></div>
+<div class="pico-item"><span class="pico-label">O</span><span class="pico-text">腸躁症症狀改善與安慰劑反應大小</span></div></div>
+          <div class="card-footer">
+            <span class="tag">安慰劑</span><span class="tag">針灸</span><span class="tag">腸躁症</span><span class="tag">網絡 meta 分析</span><span class="tag">期望效應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103602/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+      </div>
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>急性內毒素血症中急性炎症誘發疼痛與過敏的心理與藥理調節：隨機安慰劑對照試驗見解</h3>
+          <p class="journal-source">The journal of pain</p>
+          <p>探討心理因素與藥理干預如何調節急性炎症引起的疼痛與過敏，證實期望與心理狀態對疼痛感知的調節作用。</p>
+          <div class="card-footer">
+            <span class="tag">安慰劑</span><span class="tag">疼痛</span><span class="tag">炎症</span><span class="tag">心理調節</span><span class="tag">隨機對照試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103457/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>非過敏性鼻炎之 Chordate 系統 S101 動能擺動刺激治療：隨機對照試驗</h3>
+          <p class="journal-source">The Journal of laryngology and otology</p>
+          <p>評估動能擺動刺激對非過敏性鼻炎的療效，採隨機對照設計，部分效應可能與治療期望相關。</p>
+          <div class="card-footer">
+            <span class="tag">安慰劑</span><span class="tag">鼻炎</span><span class="tag">隨機對照試驗</span><span class="tag">物理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43100218/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>中國自我認知為網路遊戲障礙的青少年父母遊戲屬性與減少遊戲時間行為意圖之關聯：透過正向結果期望的中介</h3>
+          <p class="journal-source">BMC psychiatry</p>
+          <p>探討父母遊戲屬性如何透過青少年的正向結果期望中介其減少遊戲時間的行為意圖，涉及期望與行為改變機制。</p>
+          <div class="card-footer">
+            <span class="tag">結果期望</span><span class="tag">網路遊戲障礙</span><span class="tag">行為意圖</span><span class="tag">中介效應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43086768/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>塞曲西啟動後安慰劑無效誘發的心肺症狀模擬急性心臟病理：個案報告</h3>
+          <p class="journal-source">BMC psychiatry</p>
+          <p>報告一例因安慰劑無效效應（nocebo）而出現心肺症狀的個案，凸顯負面期望對生理症狀的顯著影響。</p>
+          <div class="card-footer">
+            <span class="tag">安慰劑無效</span><span class="tag">期望</span><span class="tag">塞曲西</span><span class="tag">個案報告</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43073833/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>情節未來思考對空氣品質與金錢延遲贴現的影響</h3>
+          <p class="journal-source">Journal of the experimental analysis of behavior</p>
+          <p>考察情節未來思考如何影響個體對空氣品質與金錢的延遲贴現決策，涉及未來導向思考與行為經濟學。</p>
+          <div class="card-footer">
+            <span class="tag">情節未來思考</span><span class="tag">延遲贴現</span><span class="tag">行為經濟學</span><span class="tag">實驗行為分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43052642/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>促進癌症預防飲食指南依從性的隨機對照試驗方案</h3>
+          <p class="journal-source">Contemporary clinical trials</p>
+          <p>一項旨在提升癌症預防飲食指南依從性的隨機對照試驗方案，可能包含目標設定與未來導向思考的行為改變策略。</p>
+          <div class="card-footer">
+            <span class="tag">飲食依從性</span><span class="tag">癌症預防</span><span class="tag">隨機對照試驗</span><span class="tag">行為改變</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42994795/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>意圖代碼模型（NIKOM）作為認知、意願與宗教體驗的整合心理生理框架：理論評鑑</h3>
+          <p class="journal-source">Integrative psychological &amp; behavioral science</p>
+          <p>提出一個整合認知、意志與宗教體驗的理論框架，探討意圖形成與信念對心理與宗教經驗的影響。</p>
+          <div class="card-footer">
+            <span class="tag">意圖形成</span><span class="tag">信念</span><span class="tag">宗教體驗</span><span class="tag">理論框架</span><span class="tag">心理生理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42986482/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>正向隱性追隨者理論透過未來工作自我顯著性與工作塑造關聯追隨者創新行為</h3>
+          <p class="journal-source">Frontiers in psychology</p>
+          <p>探討正向隱性追隨者理論如何透過未來工作自我顯著性與工作塑造影響員工創新行為，涉及自我顯化與組織行為。</p>
+          <div class="card-footer">
+            <span class="tag">未來工作自我</span><span class="tag">工作塑造</span><span class="tag">創新行為</span><span class="tag">組織行為</span><span class="tag">自我效能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42973584/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>日本老年人理論導向與標準單次支持後的人體測定結果年齡異質性：非隨機實務基礎比較研究</h3>
+          <p class="journal-source">Preventive medicine reports</p>
+          <p>比較理論導向與標準單次支持對日本老年人體測定結果的影響，涉及健康行為改變與目標導向干預。</p>
+          <div class="card-footer">
+            <span class="tag">老年人</span><span class="tag">健康行為</span><span class="tag">理論導向干預</span><span class="tag">身體測定</span><span class="tag">日本</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43060943/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>新生关喉頭罩氣管插管之觀點影片與心理練習訓練對新手醫護人員的效果：隨機模擬研究</h3>
+          <p class="journal-source">Children (Basel, Switzerland)</p>
+          <p>比較觀點影片與心理練習訓練對新生兒喉頭罩插管技術的教學效果，涉及心智意象與技能習得。</p>
+          <div class="card-footer">
+            <span class="tag">心理練習</span><span class="tag">心智意象</span><span class="tag">醫療訓練</span><span class="tag">隨機模擬研究</span><span class="tag">新生兒</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43089612/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>中風患者在 XR 運動中有意義的數據：涉及中風患者與復健專業人員設計居家運動監測平台</h3>
+          <p class="journal-source">Journal of clinical medicine</p>
+          <p>開發中風患者居家運動監測平台，強調延伸實境（XR）中的視覺回饋與目標導向復健。</p>
+          <div class="card-footer">
+            <span class="tag">延伸實境</span><span class="tag">復健</span><span class="tag">目標導向</span><span class="tag">居家運動</span><span class="tag">中風</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43090851/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>腹腔鏡膽囊切除術中吲哚菌綠熒光膽管造影膽道解剖可視化、協議異質性與手術結果之回顧</h3>
+          <p class="journal-source">Medicina (Kaunas, Lithuania)</p>
+          <p>回顧熒光影像技術在膽道手術中的可視化應用與手術結果，屬於醫學影像與手術可視化研究。</p>
+          <div class="card-footer">
+            <span class="tag">熒光造影</span><span class="tag">手術可視化</span><span class="tag">膽囊切除</span><span class="tag">醫學影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43091495/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>基於距離感知旋轉注意力與多尺度交互補充的阿茲海默症可解釋診斷</h3>
+          <p class="journal-source">Frontiers in aging neuroscience</p>
+          <p>利用深度學習與神經影像進行阿茲海默症診斷，屬於神經影像與人工智慧研究。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經影像</span><span class="tag">深度學習</span><span class="tag">可解釋人工智慧</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43094874/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📄</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>懷疑阻塞性冠狀動脈疾病患者經優化非侵入性策略之心臟磁共振基礎多模式預測</h3>
+          <p class="journal-source">Bioengineering (Basel, Switzerland)</p>
+          <p>基於心臟磁共振的多模式預測模型，用於優化冠狀動脈疾病的非侵入性診斷策略。</p>
+          <div class="card-footer">
+            <span class="tag">心臟磁共振</span><span class="tag">冠狀動脈疾病</span><span class="tag">預測模型</span><span class="tag">非侵入性診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43088086/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+      </div>
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+        <div class="topic-row">
+          <span class="topic-name">Imagery &amp; Goal Pursuit</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+          <span class="topic-count">30</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Expectancy &amp; Placebo</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+          <span class="topic-count">6</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Positive Fantasies &amp; Mental Contrasting</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:27%"></div></div>
+          <span class="topic-count">8</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Direct Manifestation</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:53%"></div></div>
+          <span class="topic-count">16</span>
+        </div>
+      </div>
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">manifestation</span><span class="keyword">expectancy</span><span class="keyword">placebo</span><span class="keyword">nocebo</span><span class="keyword">mental imagery</span><span class="keyword">visualization</span><span class="keyword">goal setting</span><span class="keyword">implementation intention</span><span class="keyword">best possible self</span><span class="keyword">episodic future thinking</span><span class="keyword">mental contrasting</span><span class="keyword">positive fantasies</span><span class="keyword">self-efficacy</span><span class="keyword">belief formation</span><span class="keyword">predictive processing</span><span class="keyword">treatment expectation</span><span class="keyword">health behavior</span><span class="keyword">neuroimaging</span><span class="keyword">fMRI</span><span class="keyword">randomized controlled trial</span></div></div>
+
+  
+  <div class="links-grid">
+    <a href="https://www.leepsyclinic.com/" class="ext-link" target="_blank" rel="noopener">
+      <span class="ext-icon">🏥</span>
+      <span class="ext-label">李政洋身心診所</span>
+      <span class="ext-sub">官網首頁</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="ext-link" target="_blank" rel="noopener">
+      <span class="ext-icon">📩</span>
+      <span class="ext-label">訂閱電子報</span>
+      <span class="ext-sub">最新衛教文章</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="ext-link" target="_blank" rel="noopener">
+      <span class="ext-icon">☕</span>
+      <span class="ext-label">Buy Me a Coffee</span>
+      <span class="ext-sub">支持本計畫</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：NVIDIA Nemotron 3 Super</span>
+    <span><a href="../index.html">返回總覽</a> &middot; <a href="https://github.com/u8901006/Manifestation-Research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
